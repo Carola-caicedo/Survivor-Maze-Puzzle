@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bkvbn7fhpvo3x" path="res://fruta_modelo.tscn" id="20_fruta"]
 [ext_resource type="Script" uid="uid://bee5smbuw6vsf" path="res://espada_en_mano.gd" id="21_espmano"]
 [ext_resource type="PackedScene" uid="uid://c6xk82p4m8gty" path="res://guardian_golden.tscn" id="22_golden"]
+[ext_resource type="PackedScene" uid="uid://cxmf78y2np0k2" path="res://faro_pared.tscn" id="23_faro"]
 
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
 sky_top_color = Color(0.04, 0.06, 0.12, 1)
@@ -193,5 +194,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.096336, 0, -11.4666)
 
 [node name="Objetivo3" parent="Llaves" unique_id=1158250416 instance=ExtResource("9_kek77")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.939623, 0, -6.0806565)
+
+[node name="Faros" type="Node3D" parent="." unique_id=141414141]
+
+[node name="FaroInicio" parent="Faros" unique_id=141414101 instance=ExtResource("23_faro")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.23, 2, 12.5)
+
+[node name="FaroPasilloSurEste" parent="Faros" unique_id=141414102 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 2, 13.17)
+
+[node name="FaroSalaGuardian1" parent="Faros" unique_id=141414103 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 2, 13.17)
+
+[node name="FaroPasilloSurOeste" parent="Faros" unique_id=141414104 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, 10.71)
+
+[node name="FaroCentroOeste" parent="Faros" unique_id=141414105 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6, 2, 1.18)
+
+[node name="FaroCentroEste" parent="Faros" unique_id=141414106 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 2, 1.18)
+
+[node name="FaroCentroNorte" parent="Faros" unique_id=141414107 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, -1.3)
+
+[node name="FaroSalaNorOeste" parent="Faros" unique_id=141414108 instance=ExtResource("23_faro")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.24, 2, 4)
+
+[node name="FaroPasilloNorEste" parent="Faros" unique_id=141414109 instance=ExtResource("23_faro")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.24, 2, -6)
+
+[node name="FaroSalida" parent="Faros" unique_id=141414110 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -13.24)
 
 [editable path="Guardian"]

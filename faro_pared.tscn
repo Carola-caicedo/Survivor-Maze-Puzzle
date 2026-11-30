@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cxmf78y2np0k2"]
+
+[ext_resource type="Script" path="res://faro_pared.gd" id="1_faro"]
+
+[sub_resource type="StandardMaterial3D" id="mat_soporte"]
+albedo_color = Color(0.18, 0.16, 0.15, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="mesh_base"]
+material = SubResource("mat_soporte")
+size = Vector3(0.16, 0.32, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh_brazo"]
+material = SubResource("mat_soporte")
+size = Vector3(0.06, 0.06, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="mat_farol"]
+albedo_color = Color(0.24, 0.21, 0.18, 1)
+roughness = 0.7
+metallic = 0.4
+
+[sub_resource type="CylinderMesh" id="mesh_farol"]
+material = SubResource("mat_farol")
+top_radius = 0.09
+bottom_radius = 0.06
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="mat_fuego"]
+shading_mode = 0
+albedo_color = Color(1, 0.82, 0.4, 1)
+
+[sub_resource type="SphereMesh" id="mesh_llama"]
+material = SubResource("mat_fuego")
+radius = 0.07
+height = 0.14
+
+[node name="FaroPared" type="Node3D"]
+script = ExtResource("1_faro")
+
+[node name="BaseMuro" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh_base")
+
+[node name="Brazo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0.14)
+mesh = SubResource("mesh_brazo")
+
+[node name="Farol" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.26)
+mesh = SubResource("mesh_farol")
+
+[node name="Llama" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.26)
+mesh = SubResource("mesh_llama")
+
+[node name="Luz" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.3)
+light_color = Color(1, 0.75, 0.38, 1)
+light_energy = 1.6
+omni_range = 7.0
+omni_attenuation = 1.3
