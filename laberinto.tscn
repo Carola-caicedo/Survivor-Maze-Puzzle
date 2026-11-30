@@ -192,6 +192,16 @@ largo = 9.5
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.5, 0, 6)
 largo = 12.5
 
+[node name="Muro042" parent="Muros" unique_id=1035652908 instance=ExtResource("1_muro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -16.65)
+largo = 3.5
+
+[node name="Muro043" parent="Muros" unique_id=732739363 instance=ExtResource("1_muro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, -15.9)
+
+[node name="Muro044" parent="Muros" unique_id=280599187 instance=ExtResource("1_muro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, -15.9)
+
 [node name="Inicio" type="Marker3D" parent="." unique_id=1673147249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -13.5)
 
