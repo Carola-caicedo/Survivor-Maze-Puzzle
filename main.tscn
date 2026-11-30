@@ -132,6 +132,7 @@ rapidez = 2.5
 ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 0, 2.5), Vector3(0, 0, -2.5)])
 rango_ataque = 1.3
 tiempo_recarga = 1.2
+danio = 34
 
 [node name="Partida" type="Node3D" parent="." unique_id=398105633]
 process_mode = 3
