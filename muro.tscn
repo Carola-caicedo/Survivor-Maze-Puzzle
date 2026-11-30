@@ -40,10 +40,13 @@ func _actualizar() -> void:
 "
 
 [sub_resource type="StandardMaterial3D" id="mat_muro"]
-albedo_color = Color(0.42, 0.38, 0.4, 1)
+albedo_color = Color(0.75, 0.73, 0.75, 1)
 albedo_texture = ExtResource("1_beu6c")
-roughness = 0.95
-uv2_scale = Vector3(-10, -10, -10)
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 2.0
+texture_filter = 5
 
 [sub_resource type="BoxMesh" id="BoxMesh_beu6c"]
 material = SubResource("mat_muro")
