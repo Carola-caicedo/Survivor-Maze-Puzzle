@@ -13,6 +13,7 @@ extends CanvasLayer
 @onready var label_titulo = $Margen/CentroMensaje/Titulo
 @onready var label_detalle = $Margen/CentroMensaje/Detalle
 @onready var label_subdetalle = $Margen/CentroMensaje/Subdetalle
+@onready var camara_minimapa: Camera3D = find_child("CamaraMinimapa", true, false) as Camera3D
 
 var jugador: CharacterBody3D = null
 var salud: Node = null
@@ -47,7 +48,16 @@ func _process(_delta):
 	actualizar_objetivos()
 	actualizar_enemigo()
 	actualizar_interaccion()
+	actualizar_minimapa()
 	verificar_fin_partida()
+
+func actualizar_minimapa():
+	if jugador == null:
+		jugador = get_tree().get_first_node_in_group("jugador") as CharacterBody3D
+	if camara_minimapa != null and jugador != null and is_instance_valid(jugador):
+		camara_minimapa.global_position.x = jugador.global_position.x
+		camara_minimapa.global_position.z = jugador.global_position.z
+		camara_minimapa.global_position.y = 30.0
 
 func mostrar(vida):
 	texto.text = "Vida: " + str(vida)

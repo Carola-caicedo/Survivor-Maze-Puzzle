@@ -121,7 +121,7 @@ danio = 30
 escala = 6.0
 
 [node name="Salida" parent="." unique_id=503925074 instance=ExtResource("10_4c57u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.5, -16.531)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -16.531)
 
 [node name="Laberinto" parent="." unique_id=1746071510 instance=ExtResource("12_dg77c")]
 transform = Transform3D(-0.9999998, -0.00034557463, -0.0005397836, -0.0003455928, 0.99999994, 3.8668677e-05, 0.000539772, 3.8830523e-05, -0.9999999, 0.001, 0, -1.56)
@@ -143,10 +143,10 @@ script = ExtResource("13_ycdy4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
 [node name="Trampa1" parent="Trampas" unique_id=987654322 instance=ExtResource("15_zona_a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.509161, 0.01, 4.8405857)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.110966, 0.009999998, 4.8405857)
 
 [node name="Trampa2" parent="Trampas" unique_id=137134571 instance=ExtResource("15_zona_a")]
-transform = Transform3D(0.9999956, 0.0008626766, -0.0028293699, -0.00085513137, 0.99999607, 0.00266777, 0.0028316595, -0.0026653397, 0.9999924, 17.949104, 0.01, -10.840356)
+transform = Transform3D(0.9999956, 0.0008626766, -0.0028293699, -0.00085513137, 0.99999607, 0.00266777, 0.0028316595, -0.0026653397, 0.9999924, 17.975895, 0.009999998, -10.840356)
 
 [node name="Trampa3" parent="Trampas" unique_id=590575464 instance=ExtResource("15_zona_a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12284, 0, -7.502692)

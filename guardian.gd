@@ -18,7 +18,6 @@ enum Estado { PATRULLAR, ESPERAR, PERSEGUIR, AVISO, GOLPE, RECARGA, BUSCAR, HUIR
 @export var danio = 25
 
 @export var vida = 100.0
-@export var vida_huida = 30.0
 @export var danio_prueba = 25.0
 
 @export var objetivo: Node3D = null
@@ -112,9 +111,6 @@ func _physics_process(delta):
 
 
 func decidir(d: float, ve: bool) -> Estado:
-	if vida <= vida_huida and vida > 0.0:
-		return Estado.HUIR
-
 	var alerta = estado == Estado.PERSEGUIR or estado == Estado.AVISO or estado == Estado.GOLPE or estado == Estado.RECARGA
 	var limite = rango_perder if alerta else rango_vision
 

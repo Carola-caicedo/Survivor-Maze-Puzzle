@@ -42,9 +42,7 @@ func curar(cantidad):
 
 func actualizar_checkpoint(nuevo_punto: Vector3):
 	punto = nuevo_punto
-	reapariciones += 1
-	cambio.emit(vida)
-	print("¡Checkpoint guardado en ", nuevo_punto, "! Vidas disponibles: ", reapariciones + 1)
+	print("¡Checkpoint guardado en ", nuevo_punto, "!")
 	
 # Se busca aquí y no en _ready(): la Partida quizá todavía no existía.
 func _al_quedar_sin_vida():

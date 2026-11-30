@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bhnv5xdyucxpp" path="res://hud.gd" id="1_37p78"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_minimapa"]
+bg_color = Color(0.08, 0.08, 0.12, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.75, 0.35, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="HUD" type="CanvasLayer" unique_id=1284440622]
 process_mode = 3
 script = ExtResource("1_37p78")
@@ -89,6 +101,39 @@ text = "Salida: Cerrada"
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Intento: 2"
+
+[node name="Separador" type="Control" parent="Margen/Arriba/Derecha" unique_id=1829937216]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MinimapaMarco" type="PanelContainer" parent="Margen/Arriba/Derecha" unique_id=76520661]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_minimapa")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Margen/Arriba/Derecha/MinimapaMarco" unique_id=76520662]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Margen/Arriba/Derecha/MinimapaMarco/SubViewportContainer" unique_id=76520663]
+handle_input_locally = false
+size = Vector2i(166, 166)
+render_target_update_mode = 4
+
+[node name="CamaraMinimapa" type="Camera3D" parent="Margen/Arriba/Derecha/MinimapaMarco/SubViewportContainer/SubViewport" unique_id=76520664]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 30, 0)
+projection = 1
+current = true
+size = 22.0
+
+[node name="IndicadorJugador" type="ColorRect" parent="Margen/Arriba/Derecha/MinimapaMarco" unique_id=76520665]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.15, 0.85, 1, 1)
 
 [node name="CentroMensaje" type="VBoxContainer" parent="Margen" unique_id=987123456]
 visible = false
