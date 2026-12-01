@@ -20,13 +20,24 @@ var salud: Node = null
 var interactuar: Node = null
 var partida: Node = null
 var total_llaves = 3
+var flash_danio: ColorRect = null
+var tween_flash: Tween = null
 
 func _ready():
+	flash_danio = ColorRect.new()
+	flash_danio.color = Color(0.85, 0.05, 0.05, 0.0)
+	flash_danio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash_danio.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(flash_danio)
+	move_child(flash_danio, 0)
+
 	jugador = get_tree().get_first_node_in_group("jugador") as CharacterBody3D
 	if jugador != null:
 		if jugador.has_node("Salud"):
 			salud = jugador.get_node("Salud")
 			salud.cambio.connect(mostrar)
+			if salud.has_signal("golpeado"):
+				salud.golpeado.connect(_mostrar_flash_danio)
 			mostrar(salud.vida)
 		if jugador.has_node("Interactuar"):
 			interactuar = jugador.get_node("Interactuar")
@@ -64,6 +75,15 @@ func mostrar(vida):
 	label_vida.text = "Vida: " + str(vida)
 	if salud != null and "reapariciones" in salud:
 		label_vidas.text = "Vidas: " + str(salud.reapariciones + 1)
+
+func _mostrar_flash_danio(_danio):
+	if flash_danio == null:
+		return
+	if tween_flash != null and tween_flash.is_valid():
+		tween_flash.kill()
+	flash_danio.color.a = 0.35
+	tween_flash = create_tween()
+	tween_flash.tween_property(flash_danio, "color:a", 0.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func actualizar_tiempo():
 	if partida == null:

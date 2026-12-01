@@ -29,6 +29,8 @@ var reloj = 0.0
 var busca = 0.0
 var ultimo_visto = Vector3.ZERO
 var jugador: Node3D = null
+var tween_flash: Tween = null
+var tiempo_hit = 0.0
 
 @onready var anim: AnimationPlayer = _buscar_anim()
 @onready var vision: RayCast3D = $Vision if has_node("Vision") else null
@@ -60,6 +62,7 @@ func _physics_process(delta):
 	velocity += get_gravity() * delta
 	reloj = maxf(reloj - delta, 0.0)
 	busca = maxf(busca - delta, 0.0)
+	tiempo_hit = maxf(tiempo_hit - delta, 0.0)
 
 	var d = distancia()
 	var ve = lo_ve()
@@ -206,11 +209,94 @@ func golpear():
 
 
 func recibir_golpe(cuanto):
+	var pos_golpe = global_position
 	vida -= cuanto
 	print(name, " vida ", vida)
+	if has_node("/root/Sonidos"):
+		Sonidos.play_impacto()
+	_crear_texto_flotante("-" + str(int(cuanto)), Color(1.0, 0.78, 0.2), pos_golpe)
+	_crear_chispas(pos_golpe + Vector3(0, 1.0, 0), Color(1.0, 0.65, 0.2))
 	if vida <= 0.0:
 		print(name, " vencido")
 		queue_free()
+		return
+	_destello_modelo(Color(1.0, 0.25, 0.15, 0.65), 0.14)
+	if anim != null and anim.has_animation("RecieveHit"):
+		tiempo_hit = 0.25
+		anim.play("RecieveHit")
+
+
+func _destello_modelo(color: Color, duracion: float) -> void:
+	var modelo = get_node_or_null("Modelo")
+	if modelo == null:
+		modelo = get_node_or_null("modelo")
+	if modelo == null:
+		return
+	var mallas = modelo.find_children("*", "MeshInstance3D", true, false)
+	if mallas.is_empty():
+		return
+	var mat = StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = color
+	for m in mallas:
+		m.material_overlay = mat
+	if tween_flash != null and tween_flash.is_valid():
+		tween_flash.kill()
+	tween_flash = create_tween()
+	tween_flash.tween_interval(duracion)
+	tween_flash.tween_callback(func():
+		for m in mallas:
+			if is_instance_valid(m):
+				m.material_overlay = null
+	)
+
+
+func _crear_texto_flotante(texto: String, color: Color, origen: Vector3) -> void:
+	var escena = get_tree().current_scene
+	if escena == null:
+		return
+	var label = Label3D.new()
+	label.text = texto
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.font_size = 48
+	label.modulate = color
+	escena.add_child(label)
+	label.global_position = origen + Vector3(0, 1.8, 0)
+
+	var tween = label.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(label, "global_position:y", label.global_position.y + 0.9, 0.65)
+	tween.tween_property(label, "modulate:a", 0.0, 0.65)
+	tween.chain().tween_callback(label.queue_free)
+
+
+func _crear_chispas(origen: Vector3, color: Color) -> void:
+	var escena = get_tree().current_scene
+	if escena == null:
+		return
+	var p = CPUParticles3D.new()
+	var esfera = SphereMesh.new()
+	esfera.radius = 0.045
+	esfera.height = 0.09
+	var mat = StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = color
+	esfera.material = mat
+	p.mesh = esfera
+	p.one_shot = true
+	p.explosiveness = 0.9
+	p.amount = 10
+	p.lifetime = 0.28
+	p.spread = 180.0
+	p.initial_velocity_min = 2.0
+	p.initial_velocity_max = 4.5
+	p.gravity = Vector3(0, -6.0, 0)
+	escena.add_child(p)
+	p.global_position = origen
+	p.emitting = true
+	p.finished.connect(p.queue_free)
 
 
 func ir_a(destino: Vector3):
@@ -236,6 +322,8 @@ func frenar(animacion: String = "idle"):
 
 func reproducir_anim(nombre: String):
 	if anim == null:
+		return
+	if tiempo_hit > 0.0 and nombre != "attack-melee-right":
 		return
 	if anim.has_animation(nombre):
 		anim.play(nombre)
