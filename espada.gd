@@ -50,6 +50,8 @@ func empezar():
 	pj.empuje = -pj.basis.z * rapidez
 	pj.multiplicador = multiplicador_activa
 	pj.accion = animacion
+	if has_node("/root/Sonidos"):
+		Sonidos.play_espada()
 	
 	for enemigo in get_tree().get_nodes_in_group("enemigos"):
 		var dist = pj.global_position.distance_to(enemigo.global_position)

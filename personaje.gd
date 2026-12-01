@@ -31,6 +31,8 @@ func _physics_process(delta):
 
 	if Input.is_action_just_pressed("saltar") and is_on_floor():
 		velocity.y = fuerza_salto
+		if has_node("/root/Sonidos"):
+			Sonidos.play_salto()
 
 	var input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var entrada = Vector3(input_dir.x, 0.0, input_dir.y)
