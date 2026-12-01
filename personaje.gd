@@ -15,6 +15,7 @@ var multiplicador = 1.0     # 1 = rapidez normal, 0.5 = la mitad, 0 = quieto
 var empuje = Vector3.ZERO   # velocidad extra en m/s (dash, retroceso)
 var accion = ""             # animación de la acción; "" = ninguna
 var avance = Vector3.ZERO   # la parte de la velocidad que dan las teclas
+var defendiendo = false     # true al cubrirse con clic derecho
 
 var estado = Estado.QUIETO
 var ruido = 0.0
@@ -42,6 +43,22 @@ func _physics_process(delta):
 
 	var corre = Input.is_action_pressed("correr")
 	var speed = speed_correr if corre else speed_caminar
+
+	# Mecánica de defensa (cubrirse con clic derecho)
+	var quiere_defender = Input.is_action_pressed("defender") or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	if quiere_defender and is_on_floor() and (accion == "" or accion == "defender"):
+		if not defendiendo:
+			defendiendo = true
+			print("inicia defensa")
+		multiplicador = 0.4
+		accion = "defender"
+	else:
+		if defendiendo:
+			defendiendo = false
+			if accion == "defender":
+				accion = ""
+			multiplicador = 1.0
+			print("termina defensa")
 
 	var objetivo = direction * speed * multiplicador
 	var paso = speed / tiempo_arranque * delta
@@ -87,6 +104,13 @@ func elegir_estado():
 
 func animar():
 	if accion != "":
+		if accion == "defender":
+			var rapidez = Vector2(velocity.x, velocity.z).length()
+			if rapidez > 0.1:
+				reproducir_anim("walk")
+			else:
+				reproducir_anim("Punch")
+			return
 		reproducir_anim(accion)
 		return
 	match estado:
@@ -115,6 +139,7 @@ func reproducir_anim(nombre: String) -> void:
 		"fall": ["Jump", "fall", "jump", "Fall"],
 		"attack-melee-right": ["SwordSlash", "Punch", "attack-melee-right"],
 		"espada": ["SwordSlash", "Punch", "attack-melee-right"],
+		"defender": ["Punch", "Idle"],
 		"interact-right": ["PickUp", "interact-right", "Idle"]
 	}
 	var candidatos = mapeo.get(nombre.to_lower(), [nombre.capitalize(), nombre.to_lower()])
