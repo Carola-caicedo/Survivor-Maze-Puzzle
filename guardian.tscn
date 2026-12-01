@@ -24,3 +24,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 [node name="EspadaVisual" type="Node" parent="."]
 script = ExtResource("3_espmano")
 color_hoja = Color(0.75, 0.2, 0.2, 1)
+
+[node name="Luz" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(1, 0.28, 0.22, 1)
+light_energy = 1.1
+distance_fade_enabled = true
+distance_fade_begin = 14.0
+distance_fade_length = 4.0
+omni_range = 3.8
+omni_attenuation = 1.5

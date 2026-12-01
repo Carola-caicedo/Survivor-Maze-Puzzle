@@ -21,6 +21,7 @@ enum Estado { REPOSO, ANTICIPACION, ACTIVO, RETRACCION }
 @onready var area_peligro: Area3D = $AreaPeligro
 @onready var colision_peligro: CollisionShape3D = $AreaPeligro/CollisionShape3D
 @onready var audio: AudioStreamPlayer3D = $AudioPeligro
+@onready var luz: OmniLight3D = get_node_or_null("Luz")
 
 const Y_OCULTO: float = -1.7
 const Y_ANTICIPACION: float = -1.3
@@ -78,6 +79,7 @@ func _entrar_reposo() -> void:
 	estado = Estado.REPOSO
 	temporizador = tiempo_reposo
 	colision_peligro.set_deferred("disabled", true)
+	_actualizar_luz(0.35)
 	_animar_altura(Y_OCULTO, 0.1, Tween.TRANS_SINE, Tween.EASE_IN)
 
 
@@ -85,6 +87,7 @@ func _entrar_anticipacion() -> void:
 	estado = Estado.ANTICIPACION
 	temporizador = tiempo_anticipacion
 	colision_peligro.set_deferred("disabled", true)
+	_actualizar_luz(1.1)
 	_reproducir_sonido(sonido_aviso)
 	_animar_altura(Y_ANTICIPACION, 0.2, Tween.TRANS_QUAD, Tween.EASE_OUT)
 
@@ -94,6 +97,7 @@ func _entrar_activo() -> void:
 	temporizador = tiempo_activo
 	reloj_dano = 0.5
 	colision_peligro.set_deferred("disabled", false)
+	_actualizar_luz(1.4)
 	_reproducir_sonido(sonido_disparo)
 	_animar_altura(Y_ACTIVO, 0.08, Tween.TRANS_BACK, Tween.EASE_OUT)
 	_daniar_cuerpos_en_area()
@@ -103,7 +107,13 @@ func _entrar_retraccion() -> void:
 	estado = Estado.RETRACCION
 	temporizador = tiempo_retraccion
 	colision_peligro.set_deferred("disabled", true)
+	_actualizar_luz(0.5)
 	_animar_altura(Y_OCULTO, tiempo_retraccion, Tween.TRANS_QUAD, Tween.EASE_IN)
+
+
+func _actualizar_luz(energia: float) -> void:
+	if luz != null:
+		luz.light_energy = energia
 
 
 func _animar_altura(y_objetivo: float, duracion: float, trans: Tween.TransitionType, ease_tipo: Tween.EaseType) -> void:
