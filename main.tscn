@@ -129,6 +129,7 @@ omni_attenuation = 1.4
 [node name="Guardian" parent="." unique_id=602957092 instance=ExtResource("7_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.460633, 0, 11.082209)
 rapidez = 2.5
+espera = 0.5
 ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(3.5, 0, 0), Vector3(-3.5, 0, 0)])
 rango_perder = 5.0
 rango_ataque = 1.3
@@ -138,13 +139,22 @@ danio = 30
 [node name="EspadaVisual" parent="Guardian" index="3"]
 escala = 6.0
 
+[node name="Guardian3" parent="." unique_id=1453112332 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1667657, 0, 7.3010855)
+
+[node name="Guardian4" parent="." unique_id=153378481 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9303656, 0, -11.033135)
+
+[node name="Guardian5" parent="." unique_id=1722575478 instance=ExtResource("22_golden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7089005, 0, -8.311445)
+
 [node name="Salida" parent="." unique_id=503925074 instance=ExtResource("10_4c57u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -16.531)
 
 [node name="Laberinto" parent="." unique_id=1746071510 instance=ExtResource("12_dg77c")]
 transform = Transform3D(-0.9999998, -0.00034557463, -0.0005397836, -0.0003455928, 0.99999994, 3.8668677e-05, 0.000539772, 3.8830523e-05, -0.9999999, 0.001, 0, -1.56)
 
-[node name="Guardian2" parent="." unique_id=1453112332 instance=ExtResource("22_golden")]
+[node name="Guardian2" parent="." unique_id=1569577310 instance=ExtResource("22_golden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.629967, 0, -9.200039)
 rapidez = 2.5
 ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 0, 2.5), Vector3(0, 0, -2.5)])
@@ -202,35 +212,74 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.096336, 0, -11.4666)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.939623, 0, -6.0806565)
 
 [node name="Faros" type="Node3D" parent="." unique_id=141414141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="FaroPared5" parent="Faros" unique_id=2089419328 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.211, 1.517, -1.003)
 
 [node name="FaroInicio" parent="Faros" unique_id=141414101 instance=ExtResource("23_faro")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.23, 2, 12.5)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.23, 1.517, 12.5)
 
 [node name="FaroPasilloSurEste" parent="Faros" unique_id=141414102 instance=ExtResource("23_faro")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 2, 13.17)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 1.517, 13.17)
 
 [node name="FaroSalaGuardian1" parent="Faros" unique_id=141414103 instance=ExtResource("23_faro")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 2, 13.17)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 1.517, 13.17)
 
 [node name="FaroPasilloSurOeste" parent="Faros" unique_id=141414104 instance=ExtResource("23_faro")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, 10.71)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.517, 10.71)
 
 [node name="FaroCentroOeste" parent="Faros" unique_id=141414105 instance=ExtResource("23_faro")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6, 2, 1.18)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6, 1.517, 1.18)
 
 [node name="FaroCentroEste" parent="Faros" unique_id=141414106 instance=ExtResource("23_faro")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 2, 1.18)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 1.517, 1.18)
 
 [node name="FaroCentroNorte" parent="Faros" unique_id=141414107 instance=ExtResource("23_faro")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, -1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.517, -1.3)
 
 [node name="FaroSalaNorOeste" parent="Faros" unique_id=141414108 instance=ExtResource("23_faro")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.24, 2, 4)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.24, 1.517, 4)
 
 [node name="FaroPasilloNorEste" parent="Faros" unique_id=141414109 instance=ExtResource("23_faro")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.24, 2, -6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.24, 1.517, -6)
 
 [node name="FaroSalida" parent="Faros" unique_id=141414110 instance=ExtResource("23_faro")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -13.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.517, -13.24)
 
+[node name="FaroPared3" parent="Faros" unique_id=1516684057 instance=ExtResource("23_faro")]
+transform = Transform3D(0.0029869517, -0.14259768, 0.98977625, -0.020728312, 0.9895593, 0.14262894, -0.9997808, -0.020942416, -4.3264492e-08, -22.335, 1.517, -0.099)
+
+[node name="FaroPared2" parent="Faros" unique_id=161801000 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21.348, 1.517, 13.013)
+
+[node name="FaroPared" parent="Faros" unique_id=848711159 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.047, 1.517, -15.995)
+
+[node name="FaroPared4" parent="Faros" unique_id=1042426978 instance=ExtResource("23_faro")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 22.228184, 1.5167408, 12.29668)
+
+[node name="FaroPared6" parent="Faros" unique_id=1348466012 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.512, 1.517, -15.47)
+
+[node name="FaroPared7" parent="Faros" unique_id=1734928784 instance=ExtResource("23_faro")]
+transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, 22.125, 1.517, 6.375)
+
+[node name="FaroPared8" parent="Faros" unique_id=431498735 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.189352, 1.517, -5.016)
+
+[node name="FaroPared9" parent="Faros" unique_id=680355286 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.160103, 1.517, -4)
+
+[node name="FaroPared10" parent="Faros" unique_id=1012957317 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.231298, 1.517, -6.323)
+
+[node name="FaroPared11" parent="Faros" unique_id=1617503638 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.726, 1.517, -7.663)
+
+[node name="FaroPared12" parent="Faros" unique_id=242045701 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 1.517, -16)
+
+[editable path="Frutas/FrutaModelo"]
 [editable path="Guardian"]
+[editable path="Trampas/Picas1"]
