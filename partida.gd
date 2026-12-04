@@ -4,7 +4,7 @@ enum Estado { JUGANDO, GANO, PERDIO }
 
 signal fin_partida(gano: bool, motivo: String)
 
-@export var tiempo_limite = 900.0
+@export var tiempo_limite = 600.0
 @export var gana_con_tiempo = false
 # Cuántas metas hay que cumplir para ganar. 0 = no se cuentan.
 @export var metas = 4

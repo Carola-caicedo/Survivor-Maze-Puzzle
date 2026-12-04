@@ -6,7 +6,7 @@ signal golpeado(danio)
 
 @export var vida = 100
 @export var invulnerable = 0.5
-@export var reapariciones = 1
+@export var reapariciones = 2
 @export var espera_reaparecer = 2.0
 
 var reloj = 0.0

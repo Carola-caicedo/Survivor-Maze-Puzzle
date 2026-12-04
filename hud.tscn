@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dbam43vuosh2g"]
 
 [ext_resource type="Script" uid="uid://bhnv5xdyucxpp" path="res://hud.gd" id="1_37p78"]
-[ext_resource type="Texture2D" path="res://iconos/corazon.svg" id="2_corazon"]
-[ext_resource type="Texture2D" path="res://iconos/escudo.svg" id="3_escudo"]
-[ext_resource type="Texture2D" path="res://iconos/reloj.svg" id="4_reloj"]
-[ext_resource type="Texture2D" path="res://iconos/calavera.svg" id="5_calavera"]
-[ext_resource type="Texture2D" path="res://iconos/puerta_cerrada.svg" id="6_puerta_cerrada"]
-[ext_resource type="Texture2D" path="res://iconos/espada.svg" id="7_espada"]
-[ext_resource type="Texture2D" path="res://iconos/fruta.svg" id="8_fruta"]
+[ext_resource type="Texture2D" uid="uid://bgosfmwtkraun" path="res://iconos/corazon.svg" id="2_corazon"]
+[ext_resource type="Texture2D" uid="uid://c5dtpye0fl0s3" path="res://iconos/escudo.svg" id="3_escudo"]
+[ext_resource type="Texture2D" uid="uid://cbx8dla1lms1n" path="res://iconos/reloj.svg" id="4_reloj"]
+[ext_resource type="Texture2D" uid="uid://dy840y7mmijla" path="res://iconos/calavera.svg" id="5_calavera"]
+[ext_resource type="Texture2D" uid="uid://csyt1ita1eq3f" path="res://iconos/puerta_cerrada.svg" id="6_puerta_cerrada"]
+[ext_resource type="Texture2D" uid="uid://brhwlnr4ahus4" path="res://iconos/espada.svg" id="7_espada"]
+[ext_resource type="Texture2D" uid="uid://bbfng8hajvx3p" path="res://iconos/fruta.svg" id="8_fruta"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 12.0
@@ -20,22 +20,6 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.82, 0.68, 0.3, 0.78)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_enemigo"]
-content_margin_left = 12.0
-content_margin_top = 7.0
-content_margin_right = 12.0
-content_margin_bottom = 7.0
-bg_color = Color(0.11, 0.05, 0.07, 0.82)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.85, 0.25, 0.22, 0.85)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -60,15 +44,24 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_enemigo"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.11, 0.05, 0.07, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.25, 0.22, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_enemigo_lleno"]
 bg_color = Color(0.88, 0.28, 0.15, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interaccion_lleno"]
-bg_color = Color(0.24, 0.82, 0.42, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -101,6 +94,13 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interaccion_lleno"]
+bg_color = Color(0.24, 0.82, 0.42, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="HUD" type="CanvasLayer" unique_id=1284440622]
 process_mode = 3
@@ -233,7 +233,7 @@ stretch_mode = 5
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
 theme_override_font_sizes/font_size = 20
-text = "15:00"
+text = "10:00"
 horizontal_alignment = 1
 
 [node name="PanelEnemigo" type="PanelContainer" parent="Margen/Arriba/Centro" unique_id=1976399348]
