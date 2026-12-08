@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://dbam43vuosh2g"]
+
+[ext_resource type="Script" uid="uid://bhnv5xdyucxpp" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Texture2D" uid="uid://bgosfmwtkraun" path="res://iconos/corazon.svg" id="2_corazon"]
+[ext_resource type="Texture2D" uid="uid://c5dtpye0fl0s3" path="res://iconos/escudo.svg" id="3_escudo"]
+[ext_resource type="Texture2D" uid="uid://cbx8dla1lms1n" path="res://iconos/reloj.svg" id="4_reloj"]
+[ext_resource type="Texture2D" uid="uid://dy840y7mmijla" path="res://iconos/calavera.svg" id="5_calavera"]
+[ext_resource type="Texture2D" uid="uid://csyt1ita1eq3f" path="res://iconos/puerta_cerrada.svg" id="6_puerta_cerrada"]
+[ext_resource type="Texture2D" uid="uid://brhwlnr4ahus4" path="res://iconos/espada.svg" id="7_espada"]
+[ext_resource type="Texture2D" uid="uid://bbfng8hajvx3p" path="res://iconos/fruta.svg" id="8_fruta"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.08, 0.12, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.68, 0.3, 0.78)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barra_fondo"]
+bg_color = Color(0.14, 0.12, 0.16, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.24, 0.7)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vida_lleno"]
+bg_color = Color(0.85, 0.18, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_enemigo"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.11, 0.05, 0.07, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.25, 0.22, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_enemigo_lleno"]
+bg_color = Color(0.88, 0.28, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_minimapa"]
+bg_color = Color(0.08, 0.08, 0.12, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.75, 0.35, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.06, 0.07, 0.11, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85, 0.72, 0.32, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interaccion_lleno"]
+bg_color = Color(0.24, 0.82, 0.42, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HUD" type="CanvasLayer" unique_id=1284440622]
+process_mode = 3
+script = ExtResource("1_37p78")
+
+[node name="Texto" type="Label" parent="." unique_id=812775576]
+visible = false
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 43.0
+
+[node name="Margen" type="MarginContainer" parent="." unique_id=256903015]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Arriba" type="HBoxContainer" parent="Margen" unique_id=728565491]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="PanelEstado" type="PanelContainer" parent="Margen/Arriba" unique_id=1787155648]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Izquierda" type="VBoxContainer" parent="Margen/Arriba/PanelEstado" unique_id=1787155649]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="FilaVida" type="HBoxContainer" parent="Margen/Arriba/PanelEstado/Izquierda" unique_id=1086655515]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="IconoCorazon" type="TextureRect" parent="Margen/Arriba/PanelEstado/Izquierda/FilaVida" unique_id=1086655517]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_corazon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarraVida" type="ProgressBar" parent="Margen/Arriba/PanelEstado/Izquierda/FilaVida" unique_id=1086655518]
+custom_minimum_size = Vector2(180, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_barra_fondo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_vida_lleno")
+value = 100.0
+show_percentage = false
+
+[node name="Vida" type="Label" parent="Margen/Arriba/PanelEstado/Izquierda/FilaVida/BarraVida" unique_id=1086655516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.95, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IconoEscudo" type="TextureRect" parent="Margen/Arriba/PanelEstado/Izquierda/FilaVida" unique_id=1086655519]
+modulate = Color(0.55, 0.65, 0.75, 0.35)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_escudo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FilaVidas" type="HBoxContainer" parent="Margen/Arriba/PanelEstado/Izquierda" unique_id=130649405]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ContenedorVidas" type="HBoxContainer" parent="Margen/Arriba/PanelEstado/Izquierda/FilaVidas" unique_id=130649406]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Espacio1" type="Control" parent="Margen/Arriba" unique_id=1612030605]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Centro" type="VBoxContainer" parent="Margen/Arriba" unique_id=955317213]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PanelTiempo" type="PanelContainer" parent="Margen/Arriba/Centro" unique_id=202056353]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="FilaTiempo" type="HBoxContainer" parent="Margen/Arriba/Centro/PanelTiempo" unique_id=202056355]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="IconoReloj" type="TextureRect" parent="Margen/Arriba/Centro/PanelTiempo/FilaTiempo" unique_id=202056356]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_reloj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tiempo" type="Label" parent="Margen/Arriba/Centro/PanelTiempo/FilaTiempo" unique_id=202056354]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_font_sizes/font_size = 20
+text = "10:00"
+horizontal_alignment = 1
+
+[node name="PanelEnemigo" type="PanelContainer" parent="Margen/Arriba/Centro" unique_id=1976399348]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_enemigo")
+
+[node name="FilaEnemigo" type="HBoxContainer" parent="Margen/Arriba/Centro/PanelEnemigo" unique_id=1976399350]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="IconoEnemigo" type="TextureRect" parent="Margen/Arriba/Centro/PanelEnemigo/FilaEnemigo" unique_id=1976399351]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_calavera")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColEnemigo" type="VBoxContainer" parent="Margen/Arriba/Centro/PanelEnemigo/FilaEnemigo" unique_id=1976399352]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Enemigo" type="Label" parent="Margen/Arriba/Centro/PanelEnemigo/FilaEnemigo/ColEnemigo" unique_id=1976399349]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Guardian"
+
+[node name="BarraEnemigo" type="ProgressBar" parent="Margen/Arriba/Centro/PanelEnemigo/FilaEnemigo/ColEnemigo" unique_id=1976399353]
+custom_minimum_size = Vector2(160, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_barra_fondo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_enemigo_lleno")
+value = 100.0
+show_percentage = false
+
+[node name="Espacio2" type="Control" parent="Margen/Arriba" unique_id=585119184]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Derecha" type="VBoxContainer" parent="Margen/Arriba" unique_id=76520660]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PanelObjetivos" type="PanelContainer" parent="Margen/Arriba/Derecha" unique_id=1341509818]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ColObjetivos" type="VBoxContainer" parent="Margen/Arriba/Derecha/PanelObjetivos" unique_id=1341509820]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="FilaLlaves" type="HBoxContainer" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos" unique_id=1341509819]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ContenedorLlaves" type="HBoxContainer" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos/FilaLlaves" unique_id=1341509821]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="IconoSalida" type="TextureRect" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos/FilaLlaves" unique_id=1988668728]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_puerta_cerrada")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FilaFrutas" type="HBoxContainer" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos" unique_id=1829937214]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ContenedorFrutas" type="HBoxContainer" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos/FilaFrutas" unique_id=1829937217]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="FilaIntentos" type="HBoxContainer" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos/FilaFrutas" unique_id=1829937218]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="IconoIntento" type="TextureRect" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos/FilaFrutas/FilaIntentos" unique_id=1829937219]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_espada")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Intentos" type="Label" parent="Margen/Arriba/Derecha/PanelObjetivos/ColObjetivos/FilaFrutas/FilaIntentos" unique_id=1829937215]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "#2"
+
+[node name="MinimapaMarco" type="PanelContainer" parent="Margen/Arriba/Derecha" unique_id=76520661]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_minimapa")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Margen/Arriba/Derecha/MinimapaMarco" unique_id=76520662]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Margen/Arriba/Derecha/MinimapaMarco/SubViewportContainer" unique_id=76520663]
+handle_input_locally = false
+size = Vector2i(166, 166)
+render_target_update_mode = 4
+
+[node name="CamaraMinimapa" type="Camera3D" parent="Margen/Arriba/Derecha/MinimapaMarco/SubViewportContainer/SubViewport" unique_id=76520664]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 30, 0)
+projection = 1
+current = true
+size = 22.0
+
+[node name="IndicadorJugador" type="ColorRect" parent="Margen/Arriba/Derecha/MinimapaMarco" unique_id=76520665]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.15, 0.85, 1, 1)
+
+[node name="CentroMensaje" type="PanelContainer" parent="Margen" unique_id=987123456]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="ColMensaje" type="VBoxContainer" parent="Margen/CentroMensaje" unique_id=987123460]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Margen/CentroMensaje/ColMensaje" unique_id=987123457]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
+theme_override_font_sizes/font_size = 42
+text = "VICTORIA"
+horizontal_alignment = 1
+
+[node name="Detalle" type="Label" parent="Margen/CentroMensaje/ColMensaje" unique_id=987123458]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "Escapaste del laberinto"
+horizontal_alignment = 1
+
+[node name="Subdetalle" type="Label" parent="Margen/CentroMensaje/ColMensaje" unique_id=987123459]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.74, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+text = "Reiniciando..."
+horizontal_alignment = 1
+
+[node name="Abajo" type="VBoxContainer" parent="Margen" unique_id=364108626]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="PanelInteraccion" type="PanelContainer" parent="Margen/Abajo" unique_id=778670]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="FilaInteraccion" type="HBoxContainer" parent="Margen/Abajo/PanelInteraccion" unique_id=778672]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="IconoFruta" type="TextureRect" parent="Margen/Abajo/PanelInteraccion/FilaInteraccion" unique_id=778673]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_fruta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarraInteraccion" type="ProgressBar" parent="Margen/Abajo/PanelInteraccion/FilaInteraccion" unique_id=778674]
+custom_minimum_size = Vector2(140, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_barra_fondo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_interaccion_lleno")
+show_percentage = false
+
+[node name="Interaccion" type="Label" parent="Margen/Abajo/PanelInteraccion/FilaInteraccion" unique_id=778671]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+text = "[E]"
+horizontal_alignment = 1

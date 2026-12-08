@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b5fk2eukw5pdc"]
+
+[ext_resource type="Script" uid="uid://dlck4jyldo3n5" path="res://guardian.gd" id="1_3jwwi"]
+[ext_resource type="PackedScene" uid="uid://dlw4b1j5573my" path="res://personaje/VikingHelmet.glb" id="2_viking"]
+[ext_resource type="Script" path="res://espada_en_mano.gd" id="3_espmano"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1lkc5"]
+radius = 0.35
+height = 1.75
+
+[node name="Guardian" type="CharacterBody3D" unique_id=1453112332 groups=["enemigos"]]
+script = ExtResource("1_3jwwi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1336567868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_1lkc5")
+
+[node name="Modelo" parent="." unique_id=1225502439 instance=ExtResource("2_viking")]
+transform = Transform3D(-0.53, 0, 0, 0, 0.53, 0, 0, 0, -0.53, 0, 0, 0)
+
+[node name="Vision" type="RayCast3D" parent="." unique_id=1849204812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="EspadaVisual" type="Node" parent="."]
+script = ExtResource("3_espmano")
+color_hoja = Color(0.75, 0.2, 0.2, 1)
+
+[node name="Luz" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(1, 0.28, 0.22, 1)
+light_energy = 1.1
+distance_fade_enabled = true
+distance_fade_begin = 14.0
+distance_fade_length = 4.0
+omni_range = 3.8
+omni_attenuation = 1.5

@@ -1,13 +1,25 @@
 extends CharacterBody3D
 
+enum Estado { QUIETO, CAMINAR, CORRER, AIRE }
+const RUIDO = [0.0, 2.0, 6.0, 0.0]   # metros, en el orden del enum
+
 @export var camara: Camera3D
-@export var speed = 3.0
+@export var speed_caminar = 3.0
+@export var speed_correr = 6.0
+@export var tiempo_arranque = 0.25
+@export var fuerza_salto = 5.0
 @onready var anim = $Modelo/AnimationPlayer
 
 # Enchufes: otros scripts (las acciones del juego) cambian estas tres variables.
 var multiplicador = 1.0     # 1 = rapidez normal, 0.5 = la mitad, 0 = quieto
 var empuje = Vector3.ZERO   # velocidad extra en m/s (dash, retroceso)
 var accion = ""             # animación de la acción; "" = ninguna
+var avance = Vector3.ZERO   # la parte de la velocidad que dan las teclas
+var defendiendo = false     # true al cubrirse con clic derecho
+
+var estado = Estado.QUIETO
+var ruido = 0.0
+var reloj_paso = 0.0
 
 
 func _ready():
@@ -18,26 +30,123 @@ func _ready():
 func _physics_process(delta):
 	velocity += get_gravity() * delta
 
+	if Input.is_action_just_pressed("saltar") and is_on_floor():
+		velocity.y = fuerza_salto
+		if has_node("/root/Sonidos"):
+			Sonidos.play_salto()
+
 	var input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var entrada = Vector3(input_dir.x, 0.0, input_dir.y)
-	var direction = camara.global_basis * entrada
-	direction.y = 0.0
-	direction = direction.normalized()
 
-	velocity.x = direction.x * speed * multiplicador + empuje.x
-	velocity.z = direction.z * speed * multiplicador + empuje.z
+	var giro_cam = camara.global_rotation.y
+	var direction = entrada.rotated(Vector3.UP, giro_cam).normalized()
+
+	var corre = Input.is_action_pressed("correr")
+	var speed = speed_correr if corre else speed_caminar
+
+	# Mecánica de defensa (cubrirse con clic derecho)
+	var quiere_defender = Input.is_action_pressed("defender") or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	if quiere_defender and is_on_floor() and (accion == "" or accion == "defender"):
+		if not defendiendo:
+			defendiendo = true
+			print("inicia defensa")
+		multiplicador = 0.4
+		accion = "defender"
+	else:
+		if defendiendo:
+			defendiendo = false
+			if accion == "defender":
+				accion = ""
+			multiplicador = 1.0
+			print("termina defensa")
+
+	var objetivo = direction * speed * multiplicador
+	var paso = speed / tiempo_arranque * delta
+	avance = avance.move_toward(objetivo, paso)
+
+	velocity.x = avance.x + empuje.x
+	velocity.z = avance.z + empuje.z
 
 	if direction.length() > 0:
 		basis = Basis.looking_at(direction)
-	if accion != "":
-		anim.play(accion)
-	elif direction.length() > 0:
-		anim.play("walk")
-	else:
-		anim.play("idle")
 
 	move_and_slide()
+
+	var antes = estado
+	estado = elegir_estado()
+	ruido = RUIDO[estado]
+	if estado != antes:
+		print("estado ", Estado.keys()[estado], " · ruido ", ruido, " m")
+	animar()
+
+	if is_on_floor() and (estado == Estado.CAMINAR or estado == Estado.CORRER):
+		reloj_paso -= delta
+		if reloj_paso <= 0.0:
+			if has_node("/root/Sonidos"):
+				Sonidos.play_paso()
+			reloj_paso = 0.28 if estado == Estado.CORRER else 0.45
+	else:
+		reloj_paso = 0.0
+
 	_prueba()
+
+
+func elegir_estado():
+	if not is_on_floor():
+		return Estado.AIRE
+	var rapidez = Vector2(velocity.x, velocity.z).length()
+	if rapidez < 0.1:
+		return Estado.QUIETO
+	if rapidez > speed_caminar + 0.1:
+		return Estado.CORRER
+	return Estado.CAMINAR
+
+
+func animar():
+	if accion != "":
+		if accion == "defender":
+			var rapidez = Vector2(velocity.x, velocity.z).length()
+			if rapidez > 0.1:
+				reproducir_anim("walk")
+			else:
+				reproducir_anim("Punch")
+			return
+		reproducir_anim(accion)
+		return
+	match estado:
+		Estado.QUIETO:
+			reproducir_anim("idle")
+		Estado.CAMINAR:
+			reproducir_anim("walk")
+		Estado.CORRER:
+			reproducir_anim("sprint")
+		Estado.AIRE:
+			reproducir_anim("jump")
+
+
+func reproducir_anim(nombre: String) -> void:
+	if anim == null:
+		return
+	if anim.has_animation(nombre):
+		anim.play(nombre)
+		return
+	var mapeo = {
+		"idle": ["Idle", "idle"],
+		"walk": ["Walk", "walk"],
+		"sprint": ["Run", "sprint", "run"],
+		"correr": ["Run", "sprint", "run"],
+		"jump": ["Jump", "jump", "fall", "Fall"],
+		"fall": ["Jump", "fall", "jump", "Fall"],
+		"attack-melee-right": ["SwordSlash", "Punch", "attack-melee-right"],
+		"espada": ["SwordSlash", "Punch", "attack-melee-right"],
+		"defender": ["Punch", "Idle"],
+		"interact-right": ["PickUp", "interact-right", "Idle"]
+	}
+	var candidatos = mapeo.get(nombre.to_lower(), [nombre.capitalize(), nombre.to_lower()])
+	for c in candidatos:
+		if anim.has_animation(c):
+			anim.play(c)
+			return
 
 
 # ---------------------------------------------------------------------------
