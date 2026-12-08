@@ -2,8 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://biyljgujvggl4" path="res://zona_b.tscn" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://cct4m0pdjhcq7" path="res://personaje.gd" id="1_pj"]
-[ext_resource type="Script" uid="uid://lrtnpfxqhiyb" path="res://fruta.gd" id="2_7mycd"]
-[ext_resource type="PackedScene" uid="uid://bkmexfnojlmxi" path="res://personaje/character-male-a.glb" id="2_modelo"]
+[ext_resource type="PackedScene" uid="uid://bsngf2tlxer2h" path="res://personaje/Casual_Male.glb" id="2_modelo"]
 [ext_resource type="Script" uid="uid://c4ncpqjuna8wv" path="res://camara_sigue.gd" id="3_efxa6"]
 [ext_resource type="Script" uid="uid://8muj4gig7kts" path="res://espada.gd" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://g76pliv8lo3r" path="res://interactuar.gd" id="5_lquwl"]
@@ -11,13 +10,22 @@
 [ext_resource type="PackedScene" uid="uid://b5fk2eukw5pdc" path="res://guardian.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://d2085s0j4q45i" path="res://objetivo.tscn" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://c2aletggvk2nn" path="res://salida.tscn" id="10_4c57u"]
-[ext_resource type="PackedScene" path="res://fruta_modelo.tscn" id="20_fruta"]
-[ext_resource type="Script" path="res://espada_en_mano.gd" id="21_espmano"]
 [ext_resource type="PackedScene" uid="uid://7cir24paxtfm" path="res://laberinto.tscn" id="12_dg77c"]
 [ext_resource type="Script" uid="uid://wd8flliokisc" path="res://partida.gd" id="13_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://dbam43vuosh2g" path="res://hud.tscn" id="14_w48qg"]
+[ext_resource type="PackedScene" uid="uid://bts8qwxctvwti" path="res://zona_a.tscn" id="15_zona_a"]
+[ext_resource type="PackedScene" uid="uid://cx4m78v2np0k1" path="res://trampa_picas.tscn" id="16_picas"]
+[ext_resource type="PackedScene" uid="uid://bkvbn7fhpvo3x" path="res://fruta_modelo.tscn" id="20_fruta"]
+[ext_resource type="Script" uid="uid://bee5smbuw6vsf" path="res://espada_en_mano.gd" id="21_espmano"]
+[ext_resource type="PackedScene" uid="uid://c6xk82p4m8gty" path="res://guardian_golden.tscn" id="22_golden"]
+[ext_resource type="PackedScene" uid="uid://cxmf78y2np0k2" path="res://faro_pared.tscn" id="23_faro"]
 
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
+sky_top_color = Color(0.04, 0.06, 0.12, 1)
+sky_horizon_color = Color(0.09, 0.11, 0.17, 1)
+ground_bottom_color = Color(0.02, 0.03, 0.05, 1)
+ground_horizon_color = Color(0.07, 0.09, 0.14, 1)
+energy_multiplier = 0.25
 
 [sub_resource type="Sky" id="Cielo"]
 sky_material = SubResource("CieloMat")
@@ -25,9 +33,10 @@ sky_material = SubResource("CieloMat")
 [sub_resource type="Environment" id="Entorno"]
 background_mode = 2
 sky = SubResource("Cielo")
-
-[sub_resource type="SphereShape3D" id="FrutaForma"]
-radius = 0.45
+ambient_light_source = 2
+ambient_light_color = Color(0.08, 0.1, 0.15, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
 
 [sub_resource type="CapsuleShape3D" id="Capsula"]
 radius = 0.35
@@ -35,71 +44,64 @@ height = 1.75
 
 [node name="Main" type="Node3D" unique_id=368806357]
 
-[node name="zona_b4" parent="." unique_id=1929311012 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.26123, 0, -4.554341)
-enemigo = NodePath("../Guardian2")
-
-[node name="zona_b3" parent="." unique_id=1387998824 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.237581, 0, -13.613588)
-es_entrada = true
-enemigo = NodePath("../Guardian2")
-
-[node name="zona_b2" parent="." unique_id=727331224 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.430754, 0, 12.19215)
-enemigo = NodePath("../Guardian")
-
-[node name="zona_b" parent="." unique_id=589018306 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.515137, 0, 5.6814647)
-es_entrada = true
-enemigo = NodePath("../Guardian")
+[node name="Camera3D" type="Camera3D" parent="." unique_id=26671349 node_paths=PackedStringArray("objetivo")]
+transform = Transform3D(1, 0, 0, 0, 0.81915224, 0.57357615, 0, -0.57357615, 0.81915224, 0, 5, 7)
+script = ExtResource("3_efxa6")
+objetivo = NodePath("../Personaje")
+distancia = Vector3(0, 6, 3)
+limite_max = Vector2(24, 17)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1841011218]
 environment = SubResource("Entorno")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1998494779]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 6, 0)
+light_color = Color(0.45, 0.55, 0.75, 1)
+light_energy = 0.15
 shadow_enabled = true
+sky_mode = 1
+
+[node name="Puertas" type="Node3D" parent="." unique_id=200584845]
+
+[node name="zona_b4" parent="Puertas" unique_id=1929311012 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.26123, 0, -4.554341)
+enemigo = NodePath("../../Guardian2")
+enemigos = Array[NodePath]([NodePath("../../Guardian2"), NodePath("../../Guardian4"), NodePath("../../Guardian5")])
+
+[node name="zona_b3" parent="Puertas" unique_id=1387998824 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.237581, 0, -13.613588)
+es_entrada = true
+enemigo = NodePath("../../Guardian2")
+enemigos = Array[NodePath]([NodePath("../../Guardian2"), NodePath("../../Guardian4"), NodePath("../../Guardian5")])
+
+[node name="zona_b2" parent="Puertas" unique_id=727331224 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.430754, 0, 12.19215)
+enemigo = NodePath("../../Guardian")
+enemigos = Array[NodePath]([NodePath("../../Guardian"), NodePath("../../Guardian3")])
+
+[node name="zona_b" parent="Puertas" unique_id=589018306 node_paths=PackedStringArray("enemigo") instance=ExtResource("1_h2yge")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.515137, 0, 5.6814647)
+es_entrada = true
+enemigo = NodePath("../../Guardian")
+enemigos = Array[NodePath]([NodePath("../../Guardian"), NodePath("../../Guardian3")])
 
 [node name="Frutas" type="Node3D" parent="." unique_id=1317149282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Fruta1" type="StaticBody3D" parent="Frutas" unique_id=1988233190 groups=["interactivos"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.231888, 0.5, -8.732496)
-script = ExtResource("2_7mycd")
+[node name="FrutaModelo" parent="Frutas" unique_id=828096014 groups=["interactivos"] instance=ExtResource("20_fruta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.220959, 0, 8.990959)
 
-[node name="Modelo" parent="Frutas/Fruta1" instance=ExtResource("20_fruta")]
+[node name="FrutaModelo2" parent="Frutas" unique_id=398984730 groups=["interactivos"] instance=ExtResource("20_fruta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29542828, 0, 8.916077)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Frutas/Fruta1" unique_id=1502254874]
-shape = SubResource("FrutaForma")
-
-[node name="Fruta2" type="StaticBody3D" parent="Frutas" unique_id=1796786497 groups=["interactivos"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27512836, 0.5, 8.985465)
-script = ExtResource("2_7mycd")
-
-[node name="Modelo" parent="Frutas/Fruta2" instance=ExtResource("20_fruta")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Frutas/Fruta2" unique_id=1243797172]
-shape = SubResource("FrutaForma")
-
-[node name="Fruta3" type="StaticBody3D" parent="Frutas" unique_id=2033221054 groups=["interactivos"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.80764, 0.5, 8.476532)
-script = ExtResource("2_7mycd")
-
-[node name="Modelo" parent="Frutas/Fruta3" instance=ExtResource("20_fruta")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Frutas/Fruta3" unique_id=927340922]
-shape = SubResource("FrutaForma")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=26671349 node_paths=PackedStringArray("objetivo")]
-transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 5, 7)
-script = ExtResource("3_efxa6")
-objetivo = NodePath("../Personaje")
-distancia = Vector3(0, 6, 3)
-limite_max = Vector2(24, 17)
+[node name="FrutaModelo3" parent="Frutas" unique_id=65479363 groups=["interactivos"] instance=ExtResource("20_fruta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.265438, 0, -7.432411)
 
 [node name="Personaje" type="CharacterBody3D" parent="." unique_id=2042316050 node_paths=PackedStringArray("camara") groups=["jugador"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.7023945)
 script = ExtResource("1_pj")
 camara = NodePath("../Camera3D")
+speed_correr = 5.0
 accion_prueba = "guardian.F5"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Personaje" unique_id=1745509103]
@@ -107,13 +109,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 shape = SubResource("Capsula")
 
 [node name="Modelo" parent="Personaje" unique_id=1969657668 instance=ExtResource("2_modelo")]
-transform = Transform3D(-2.6, 0, 0, 0, 2.6, 0, 0, 0, -2.6, 0, 0, 0)
+transform = Transform3D(-0.53, 0, 0, 0, 0.53, 0, 0, 0, -0.53, 0, 0, 0)
 
 [node name="Espada" type="Node" parent="Personaje" unique_id=204470823]
 script = ExtResource("4_1bvp3")
 
-[node name="EspadaVisual" type="Node" parent="Personaje"]
+[node name="EspadaVisual" type="Node" parent="Personaje" unique_id=1633377387]
 script = ExtResource("21_espmano")
+escala = 6.0
 
 [node name="Interactuar" type="Node" parent="Personaje" unique_id=1103396318]
 script = ExtResource("5_lquwl")
@@ -121,37 +124,194 @@ script = ExtResource("5_lquwl")
 [node name="Salud" type="Node" parent="Personaje" unique_id=208371855]
 script = ExtResource("7_5vw27")
 
+[node name="LuzPersonaje" type="OmniLight3D" parent="Personaje" unique_id=208371900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(0.95, 0.9, 0.82, 1)
+omni_range = 5.5
+omni_attenuation = 1.4
+
 [node name="Guardian" parent="." unique_id=602957092 instance=ExtResource("7_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4763737, 0, 6.4198503)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.460633, 0, 11.082209)
 rapidez = 2.5
-ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(6.5, 0, 0)])
+espera = 0.5
+ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(3.5, 0, 0), Vector3(-3.5, 0, 0)])
+rango_perder = 5.0
 rango_ataque = 1.3
 tiempo_recarga = 1.2
+danio = 30
 
-[node name="Objetivo" parent="." unique_id=1374076160 instance=ExtResource("9_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.332409, 0, 5.741292)
+[node name="EspadaVisual" parent="Guardian" index="3"]
+escala = 6.0
 
-[node name="Objetivo2" parent="." unique_id=1146712578 instance=ExtResource("9_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.096336, 0, -11.4666)
+[node name="Guardian3" parent="." unique_id=1453112332 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1667657, 0, 7.3010855)
+rapidez = 2.5
+espera = 0.5
+ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(5.5, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 3.5)])
+rango_perder = 5.0
+rango_ataque = 1.3
+tiempo_recarga = 1.2
+danio = 30
 
-[node name="Objetivo3" parent="." unique_id=1158250416 instance=ExtResource("9_kek77")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.939623, 0, -6.0806565)
+[node name="EspadaVisual" parent="Guardian3" index="3"]
+escala = 6.0
+
+[node name="Guardian4" parent="." unique_id=153378481 instance=ExtResource("7_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9303656, 0, -11.033135)
+rapidez = 2.5
+espera = 0.5
+ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(2.8, 0, 0), Vector3(-5.5, 0, 0)])
+rango_perder = 5.0
+rango_ataque = 1.3
+tiempo_recarga = 1.2
+danio = 30
+
+[node name="EspadaVisual" parent="Guardian4" index="3"]
+escala = 6.0
+
+[node name="Guardian5" parent="." unique_id=1722575478 instance=ExtResource("22_golden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7089005, 0, -8.311445)
+rapidez = 2.5
+espera = 0.5
+ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 0, 2.2), Vector3(-5.5, 0, 2.2), Vector3(0, 0, 2.2)])
+rango_ataque = 1.3
+tiempo_recarga = 1.2
+danio = 34
 
 [node name="Salida" parent="." unique_id=503925074 instance=ExtResource("10_4c57u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2496211, 0, -16.531467)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -16.531)
 
 [node name="Laberinto" parent="." unique_id=1746071510 instance=ExtResource("12_dg77c")]
-transform = Transform3D(-0.9999998, -0.00034557463, -0.0005397836, -0.0003455928, 0.99999994, 3.8668677e-05, 0.000539772, 3.8830523e-05, -0.9999999, 0.00083971024, -0.0013895035, -1.5598025)
+transform = Transform3D(-0.9999998, -0.00034557463, -0.0005397836, -0.0003455928, 0.99999994, 3.8668677e-05, 0.000539772, 3.8830523e-05, -0.9999999, 0.001, 0, -1.56)
 
-[node name="Guardian2" parent="." unique_id=1453112332 instance=ExtResource("7_272bh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.2725177)
+[node name="Guardian2" parent="." unique_id=1569577310 instance=ExtResource("22_golden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.629967, 0, -9.200039)
 rapidez = 2.5
-ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 0, -3.5), Vector3(0, 0, 2.5)])
+ruta = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 0, 2.5), Vector3(0, 0, -2.5)])
 rango_ataque = 1.3
 tiempo_recarga = 1.2
+danio = 34
 
 [node name="Partida" type="Node3D" parent="." unique_id=398105633]
 process_mode = 3
 script = ExtResource("13_ycdy4")
 
 [node name="HUD" parent="." unique_id=1284440622 instance=ExtResource("14_w48qg")]
+
+[node name="Trampas" type="Node3D" parent="." unique_id=987654321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Trampa1" parent="Trampas" unique_id=987654322 instance=ExtResource("15_zona_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.110966, 0.009999998, 4.8405857)
+
+[node name="Trampa2" parent="Trampas" unique_id=137134571 instance=ExtResource("15_zona_a")]
+transform = Transform3D(0.9999956, 0.0008626766, -0.0028293699, -0.00085513137, 0.99999607, 0.00266777, 0.0028316595, -0.0026653397, 0.9999924, 17.975895, 0.009999998, -10.840356)
+
+[node name="Trampa3" parent="Trampas" unique_id=590575464 instance=ExtResource("15_zona_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12284, 0, -7.502692)
+
+[node name="Trampa4" parent="Trampas" unique_id=111454383 instance=ExtResource("15_zona_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52673626, 0, -0.115246296)
+
+[node name="Picas1" parent="Trampas" unique_id=778899111 instance=ExtResource("16_picas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.824843, 0, 8.90663)
+
+[node name="Picas2" parent="Trampas" unique_id=778899112 instance=ExtResource("16_picas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.008551, 0, 6.058708)
+desfase_inicial = 1.0
+
+[node name="Picas3" parent="Trampas" unique_id=778899113 instance=ExtResource("16_picas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3586674, 0, -9.471611)
+desfase_inicial = 0.5
+
+[node name="Picas4" parent="Trampas" unique_id=892301140 instance=ExtResource("16_picas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.270739, 0, -11.468343)
+
+[node name="Picas5" parent="Trampas" unique_id=2042541344 instance=ExtResource("16_picas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.685234, 0, -6.56625)
+
+[node name="Llaves" type="Node3D" parent="." unique_id=1238116634]
+
+[node name="Objetivo" parent="Llaves" unique_id=1374076160 instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.332409, 0, 5.741292)
+
+[node name="Objetivo2" parent="Llaves" unique_id=1146712578 instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.096336, 0, -11.4666)
+
+[node name="Objetivo3" parent="Llaves" unique_id=1158250416 instance=ExtResource("9_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.939623, 0, -6.0806565)
+
+[node name="Faros" type="Node3D" parent="." unique_id=141414141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="FaroPared5" parent="Faros" unique_id=2089419328 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.211, 1.517, -1.003)
+
+[node name="FaroInicio" parent="Faros" unique_id=141414101 instance=ExtResource("23_faro")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.23, 1.517, 12.5)
+
+[node name="FaroPasilloSurEste" parent="Faros" unique_id=141414102 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 1.517, 13.17)
+
+[node name="FaroSalaGuardian1" parent="Faros" unique_id=141414103 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 1.517, 13.17)
+
+[node name="FaroPasilloSurOeste" parent="Faros" unique_id=141414104 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.517, 10.71)
+
+[node name="FaroCentroOeste" parent="Faros" unique_id=141414105 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6, 1.517, 1.18)
+
+[node name="FaroCentroEste" parent="Faros" unique_id=141414106 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 1.517, 1.18)
+
+[node name="FaroCentroNorte" parent="Faros" unique_id=141414107 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.517, -1.3)
+
+[node name="FaroSalaNorOeste" parent="Faros" unique_id=141414108 instance=ExtResource("23_faro")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.24, 1.517, 4)
+
+[node name="FaroPasilloNorEste" parent="Faros" unique_id=141414109 instance=ExtResource("23_faro")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.24, 1.517, -6)
+
+[node name="FaroSalida" parent="Faros" unique_id=141414110 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.517, -13.24)
+
+[node name="FaroPared3" parent="Faros" unique_id=1516684057 instance=ExtResource("23_faro")]
+transform = Transform3D(0.0029869517, -0.14259768, 0.98977625, -0.020728312, 0.9895593, 0.14262894, -0.9997808, -0.020942416, -4.3264492e-08, -22.335, 1.517, -0.099)
+
+[node name="FaroPared2" parent="Faros" unique_id=161801000 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21.348, 1.517, 13.013)
+
+[node name="FaroPared" parent="Faros" unique_id=848711159 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.047, 1.517, -15.995)
+
+[node name="FaroPared4" parent="Faros" unique_id=1042426978 instance=ExtResource("23_faro")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 22.228184, 1.5167408, 12.29668)
+
+[node name="FaroPared6" parent="Faros" unique_id=1348466012 instance=ExtResource("23_faro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.512, 1.517, -15.47)
+
+[node name="FaroPared7" parent="Faros" unique_id=1734928784 instance=ExtResource("23_faro")]
+transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, 22.125, 1.517, 6.375)
+
+[node name="FaroPared8" parent="Faros" unique_id=431498735 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.189352, 1.517, -5.016)
+
+[node name="FaroPared9" parent="Faros" unique_id=680355286 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.160103, 1.517, -4)
+
+[node name="FaroPared10" parent="Faros" unique_id=1012957317 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.231298, 1.517, -6.323)
+
+[node name="FaroPared11" parent="Faros" unique_id=1617503638 instance=ExtResource("23_faro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.726, 1.517, -7.663)
+
+[node name="FaroPared12" parent="Faros" unique_id=242045701 instance=ExtResource("23_faro")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 1.517, -16)
+
+[editable path="Frutas/FrutaModelo"]
+[editable path="Guardian"]
+[editable path="Guardian3"]
+[editable path="Guardian4"]
+[editable path="Trampas/Picas1"]

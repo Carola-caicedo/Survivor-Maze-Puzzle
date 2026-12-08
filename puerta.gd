@@ -2,13 +2,15 @@ extends Node3D
 
 @export var es_entrada: bool = false
 @export var enemigo: Node3D = null
+@export var enemigos: Array[NodePath] = []
 
 @onready var malla: MeshInstance3D = $MeshInstance3D
 @onready var colision: CollisionShape3D = $StaticBody3D/CollisionShape3D
 @onready var sensor: Area3D = $Sensor
 @onready var efectos: ControlEfectos = $MeshInstance3D/ControlEfectos
 
-var tiene_enemigo: bool = false
+var lista_enemigos: Array[Node3D] = []
+var tiene_enemigos: bool = false
 var pos_enemigo: Vector3 = Vector3.ZERO
 var distancia_al_enemigo: float = 0.0
 var sellada: bool = false
@@ -16,9 +18,20 @@ var ya_abierta: bool = false
 var salud_conectada: bool = false
 
 func _ready() -> void:
-	tiene_enemigo = (enemigo != null)
-	if tiene_enemigo:
-		pos_enemigo = enemigo.global_position
+	lista_enemigos.clear()
+	if enemigo != null:
+		lista_enemigos.append(enemigo)
+	for ruta in enemigos:
+		var nodo = get_node_or_null(ruta) as Node3D
+		if nodo != null and not lista_enemigos.has(nodo):
+			lista_enemigos.append(nodo)
+
+	tiene_enemigos = not lista_enemigos.is_empty()
+	if tiene_enemigos:
+		var suma = Vector3.ZERO
+		for e in lista_enemigos:
+			suma += e.global_position
+		pos_enemigo = suma / float(lista_enemigos.size())
 		distancia_al_enemigo = global_position.distance_to(pos_enemigo)
 
 	sensor.body_exited.connect(_on_sensor_body_exited)
@@ -33,15 +46,21 @@ func _ready() -> void:
 		malla.visible = true
 		colision.set_deferred("disabled", false)
 
+func _hay_enemigos_vivos() -> bool:
+	for e in lista_enemigos:
+		if is_instance_valid(e):
+			return true
+	return false
+
 func _process(_delta: float) -> void:
 	if not salud_conectada:
 		_conectar_salud()
-	# Cuando el enemigo asignado es derrotado (liberado con queue_free)
-	if tiene_enemigo and not ya_abierta and not is_instance_valid(enemigo):
+	# Se abre solo cuando TODOS los enemigos asignados a la sala son derrotados
+	if tiene_enemigos and not ya_abierta and not _hay_enemigos_vivos():
 		abrir_puerta()
 
 func _on_sensor_body_exited(cuerpo: Node3D) -> void:
-	if not cuerpo.is_in_group("jugador") or sellada:
+	if not cuerpo.is_in_group("jugador") or sellada or ya_abierta or not _hay_enemigos_vivos():
 		return
 
 	# Si es puerta de entrada, verificamos si el jugador cruzó hacia adentro del cuarto
@@ -63,7 +82,7 @@ func abrir_puerta() -> void:
 	colision.set_deferred("disabled", true)
 	if efectos != null:
 		efectos.disolver()
-	print(name, ": puerta desbloqueada tras derrotar al enemigo")
+	print(name, ": puerta desbloqueada tras derrotar a todos los enemigos de la sala")
 
 func _conectar_salud() -> void:
 	if salud_conectada:
@@ -74,7 +93,7 @@ func _conectar_salud() -> void:
 		salud_conectada = true
 
 func _al_morir_jugador() -> void:
-	if not is_instance_valid(enemigo):
+	if not _hay_enemigos_vivos():
 		return
 	if es_entrada and sellada:
 		sellada = false

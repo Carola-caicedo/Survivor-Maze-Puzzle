@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://7cir24paxtfm"]
 
+[ext_resource type="Texture2D" uid="uid://bnvvjj76byaaw" path="res://personaje/Textures/texturaPiso.png" id="1_lkn2i"]
 [ext_resource type="PackedScene" uid="uid://dd8fgqa4gx" path="res://muro.tscn" id="1_muro"]
 
 [sub_resource type="BoxShape3D" id="shape_piso"]
@@ -12,6 +13,10 @@ albedo_color = Color(0.55, 0.45, 0.36, 1)
 material = SubResource("mat_piso")
 size = Vector3(49, 0.4, 34)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b14a1"]
+albedo_texture = ExtResource("1_lkn2i")
+uv1_scale = Vector3(10, 10, 10)
+
 [node name="Laberinto" type="Node3D" unique_id=1746071510]
 
 [node name="Piso" type="StaticBody3D" parent="." unique_id=320178104]
@@ -23,6 +28,7 @@ shape = SubResource("shape_piso")
 [node name="Malla" type="MeshInstance3D" parent="Piso" unique_id=1715264731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.11605835)
 mesh = SubResource("mesh_piso")
+surface_material_override/0 = SubResource("StandardMaterial3D_b14a1")
 
 [node name="Muros" type="Node3D" parent="." unique_id=1064888397]
 
@@ -185,6 +191,16 @@ largo = 9.5
 [node name="Muro041" parent="Muros" unique_id=1393804331 instance=ExtResource("1_muro")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.5, 0, 6)
 largo = 12.5
+
+[node name="Muro042" parent="Muros" unique_id=1035652908 instance=ExtResource("1_muro")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -16.65)
+largo = 3.5
+
+[node name="Muro043" parent="Muros" unique_id=732739363 instance=ExtResource("1_muro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, -15.9)
+
+[node name="Muro044" parent="Muros" unique_id=280599187 instance=ExtResource("1_muro")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, -15.9)
 
 [node name="Inicio" type="Marker3D" parent="." unique_id=1673147249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -13.5)
